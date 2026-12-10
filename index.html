@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Understanding Writing</title>
+<style>
+:root{color-scheme:light;--ink:#17243b;--muted:#58677c;--blue:#0866e9;--line:#d6deeb;--paper:#fff;--green:#187047;--red:#b42336;--shadow:0 3px 12px #233c6510; font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+*{box-sizing:border-box}body{margin:0;background:#eef3fa;color:var(--ink);min-height:100vh}button{font:inherit;cursor:pointer;touch-action:manipulation}button:focus-visible{outline:3px solid #7caeff;outline-offset:3px}button:disabled{cursor:default}main{width:min(1100px,100%);margin:auto;padding:24px 20px 40px;display:grid;gap:18px}.card{background:var(--paper);border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow)}.header{padding:20px 24px;display:flex;align-items:center;justify-content:space-between;gap:26px}.brand{display:flex;align-items:center;gap:16px}.book{width:56px;height:56px;flex:none;display:grid;place-items:center;border-radius:14px;color:var(--blue);background:#dbeaff}.book svg{width:32px;height:32px}h1{font-size:clamp(22px,3vw,29px);line-height:1.15;margin:0 0 5px;letter-spacing:-.7px}.subtitle{margin:0;color:var(--muted);font-size:15px}.progress{width:32%;min-width:170px}.progress-label{font-size:14px;font-weight:650;margin-bottom:8px}.progress-row{display:flex;align-items:center;gap:10px}.track{height:9px;flex:1;background:#e0e7f1;border-radius:99px;overflow:hidden}.bar{height:100%;width:0;background:var(--blue);border-radius:99px;transition:width .2s}.percent{font-size:13px;color:var(--muted);min-width:36px;text-align:right}.passage{padding:24px 28px;font-size:clamp(17px,2vw,21px);line-height:2.02;letter-spacing:-.2px;overflow-wrap:break-word}.passage p{margin:0}.blank{display:inline-flex;vertical-align:baseline;align-items:center;justify-content:center;gap:7px;min-width:108px;min-height:36px;max-width:100%;padding:3px 11px;border:1.5px solid #b8c5d8;border-radius:12px;background:#f7f9fc;color:#51617a;font-size:.82em;line-height:1.35;font-weight:650;white-space:nowrap;margin:2px 2px;position:relative}.blank .chev{width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);margin:0 1px 4px 2px}.blank.filled{color:#164f9d;background:#eaf2ff;border-color:#a9c6f7}.blank.active{outline:2px solid var(--blue);outline-offset:1px;background:#eaf2ff;color:#0759c9}.blank.correct{background:#e9f7ef;color:var(--green);border-color:#77ba97}.blank.wrong{background:#fff0f1;color:var(--red);border-color:#e49aa4}.mark{font-weight:800}.option-card{overflow:hidden}.instruction{background:#eaf2ff;padding:15px 22px;display:flex;justify-content:space-between;align-items:center;gap:12px;color:#16437e;font-size:15px;font-weight:650}.instruction-main{display:flex;align-items:center;gap:10px}.info{display:inline-grid;place-items:center;width:22px;height:22px;border:2px solid var(--blue);border-radius:50%;font-size:13px;color:var(--blue);flex:none}.selected{color:#294369;font-size:13px;white-space:nowrap}.selected span{display:inline-block;padding:5px 10px;background:#d5e6ff;border-radius:99px;color:#124e9d;margin-left:4px}.choices{padding:20px 22px 12px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.option{display:flex;align-items:center;gap:12px;text-align:left;padding:12px 15px;min-height:48px;background:white;border:1.5px solid #bfcbdc;border-radius:11px;color:var(--ink);font-size:16px;font-weight:550}.option:hover:not(:disabled){background:#edf4ff;border-color:#7aa7ec}.dot{width:18px;height:18px;border:1.5px solid #8997ab;border-radius:50%;flex:none;display:grid;place-items:center}.option.used{background:#f1f3f6;color:#7e8999;border-color:#e0e5ed}.option.current{background:#eaf2ff;border-color:#317ff0;color:#1258b9}.option.current .dot{border-color:var(--blue)}.option.current .dot:after{content:'';width:10px;height:10px;border-radius:50%;background:var(--blue)}.option .usage{margin-left:auto;font-size:12px;font-weight:500;color:inherit}.actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;padding:8px 22px 22px}.action{border:1.5px solid #9eb0c9;border-radius:11px;min-height:46px;padding:10px 20px;background:white;color:#2f4769;font-size:15px;font-weight:650}.primary{background:var(--blue);border-color:var(--blue);color:white;min-width:176px}.action:hover:not(:disabled){filter:brightness(.96)}.action:disabled{background:#e3e8ef;color:#8995a6;border-color:#e3e8ef}.feedback{padding:17px 22px;display:flex;align-items:flex-start;gap:13px}.feedback[hidden],.results[hidden]{display:none}.feedback.success{background:#f0faf4;border-color:#b9e3cb}.feedback.retry{background:#fffafa;border-color:#efcbd0}.feedback-icon{width:29px;height:29px;flex:none;border-radius:50%;display:grid;place-items:center;background:#e0ebfc;color:#1b60ba;font-weight:800}.success .feedback-icon{background:#d3efdd;color:var(--green)}.retry .feedback-icon{background:#fbe2e6;color:var(--red)}.feedback h2{font-size:17px;margin:0 0 3px}.feedback p{font-size:14px;margin:0;color:var(--muted);line-height:1.5}.status-list{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}.status{font-size:12px;padding:4px 9px;border-radius:8px;border:1px solid #b6d9c5;background:#eaf7ee;color:var(--green)}.status.bad{border-color:#edb9c0;background:#fff0f2;color:var(--red)}.results{padding:30px 24px;text-align:center}.results h2{margin:0 0 8px;font-size:23px}.results p{color:var(--muted);line-height:1.55}.score{font-size:40px;font-weight:750;color:var(--blue);letter-spacing:-1px;margin:12px 0}.hint{font-size:13px;color:var(--muted);text-align:center;margin:0 20px 16px;line-height:1.5}.filled-count{font-weight:600;color:#365b8a}
+@media(max-width:650px){main{padding:12px 11px 25px;gap:12px}.header{padding:16px;flex-direction:column;align-items:stretch;gap:15px}.brand{gap:11px}.book{width:45px;height:45px}.book svg{width:27px;height:27px}.progress{width:100%}.progress-label{margin-bottom:5px}.passage{padding:16px;font-size:17px;line-height:2.13}.blank{min-width:86px;min-height:34px;padding:3px 8px;font-size:14px}.instruction{padding:12px 14px;flex-wrap:wrap;font-size:14px;gap:7px}.selected{padding-left:32px}.choices{padding:13px 12px 10px;gap:8px}.option{padding:10px 9px;gap:7px;font-size:14px;min-height:48px;flex-wrap:wrap}.dot{width:16px;height:16px}.option .usage{font-size:11px}.actions{padding:6px 12px 16px;gap:8px}.action{padding:10px 13px;font-size:14px;flex:1;min-width:0}.primary{flex:1.7}.feedback{padding:14px}.hint{margin:0 12px 12px}.subtitle{font-size:13px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<header class="card header">
+  <div class="brand"><div class="book" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M12 6c-3-2.5-6-2.5-10-1v15c4-1.5 7-1.5 10 1 3-2.5 6-2.5 10-1V5c-4-1.5-7-1.5-10 1Z"/><path d="M12 6v15"/></svg></div><div><h1>Understanding Writing</h1><p class="subtitle">Choose the best word or phrase for each blank.</p></div></div>
+  <div class="progress"><div class="progress-label">Question 1 of 1</div><div class="progress-row"><div class="track" role="progressbar" aria-label="Question completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="track"><div class="bar" id="bar"></div></div><span class="percent" id="percent">0%</span></div></div>
+</header>
+<section class="card passage" aria-label="Paragraph exercise"><p id="paragraph"></p></section>
+<section class="card option-card" aria-label="Answer options" id="optionCard">
+  <div class="instruction"><div class="instruction-main"><span class="info" aria-hidden="true">i</span><span>Tap a blank, then tap an option.</span></div><div class="selected" aria-live="polite">Selected blank: <span id="selected">Blank 1</span></div></div>
+  <div class="choices" id="choices"></div>
+  <p class="hint"><span class="filled-count" id="filledCount">0 of 8 filled.</span> Select a filled blank to change or remove its answer.</p>
+  <div class="actions"><button class="action primary" id="check" disabled>✓ Check Answer</button><button class="action" id="clear">↻ Clear</button><button class="action" id="remove" disabled>Remove</button><button class="action" id="finish" disabled>Finish ›</button></div>
+</section>
+<section class="card feedback" id="feedback" aria-live="polite" hidden><div class="feedback-icon" id="feedbackIcon"></div><div><h2 id="feedbackTitle"></h2><p id="feedbackText"></p><div class="status-list" id="statuses"></div></div></section>
+<section class="card results" id="results" hidden><h2>Exercise complete</h2><p>First-attempt accuracy</p><div class="score" id="score"></div><p id="resultText"></p><button class="action primary" id="restart">Try again</button></section>
+</main>
+<script>
+'use strict';
+// The question is stored separately from the interaction logic.
+// Punctuation follows standard written English; all eight source blanks are retained.
+const question = {
+  parts: [
+    'One main reason ',
+    ' social media negatively affects face-to-face communication ',
+    ' it reduces physical interaction. ',
+    ' people can easily communicate with their friends and family ',
+    ' online platforms without having to meet them in person. ',
+    ' people become accustomed to such convenience, they may gradually lose interest in physical gatherings. ',
+    ', their relationships may become less meaningful due to the lack of personal interaction. ',
+    ', a group of friends may prefer having conversations through Messenger instead of meeting at a local café, ',
+    ' when they live close to each other.'
+  ],
+  answers:['why','is that','This is because','through','When','As a result','For example','even']
+};
+const n=question.answers.length;
+const $=id=>document.getElementById(id);
+let values, active, checked, firstScore, solved, finished, options;
+const blankButtons=[], optionButtons=new Map();
+function shuffled(arr){const a=[...arr];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}if(a.every((x,i)=>x===arr[i]))a.push(a.shift());return a;}
+function initialize(){values=Array(n).fill(null);active=0;checked=false;firstScore=null;solved=false;finished=false;options=shuffled(question.answers);$('feedback').hidden=true;$('results').hidden=true;$('optionCard').hidden=false;build();render();}
+function build(){
+  const p=$('paragraph');p.replaceChildren();blankButtons.length=0;
+  question.parts.forEach((part,i)=>{p.append(document.createTextNode(part));if(i<n){const b=document.createElement('button');b.type='button';b.className='blank';b.addEventListener('click',()=>{if(!solved){active=i;render();}});blankButtons.push(b);p.append(b);}});
+  const choices=$('choices');choices.replaceChildren();optionButtons.clear();
+  options.forEach(word=>{const b=document.createElement('button');b.type='button';b.className='option';const dot=document.createElement('span');dot.className='dot';dot.setAttribute('aria-hidden','true');const label=document.createElement('span');label.textContent=word;const usage=document.createElement('span');usage.className='usage';b.append(dot,label,usage);b.addEventListener('click',()=>choose(word));choices.append(b);optionButtons.set(word,{b,usage});});
+}
+function choose(word){if(solved||active===null)return;const used=values.indexOf(word);if(used!==-1&&used!==active)return;if(values[active]===word)return;values[active]=word;const next=values.findIndex((v,i)=>i>active&&v===null);const earlier=values.findIndex(v=>v===null);active=next>=0?next:earlier>=0?earlier:active;render();}
+function remove(){if(solved||active===null)return;values[active]=null;render();}
+function clear(){if(solved)return;values.fill(null);active=0;checked=false;render();}
+function check(){if(solved||values.some(v=>v===null))return;const count=values.filter((v,i)=>v===question.answers[i]).length;if(firstScore===null)firstScore=count;checked=true;if(count===n){solved=true;active=null;}render();}
+function render(){
+  const filled=values.filter(v=>v!==null).length;
+  blankButtons.forEach((b,i)=>{const value=values[i], correct=checked&&value!==null&&value===question.answers[i], wrong=checked&&value!==null&&value!==question.answers[i];b.className=['blank',value!==null?'filled':'',active===i&&!solved?'active':'',correct?'correct':'',wrong?'wrong':''].filter(Boolean).join(' ');b.replaceChildren(document.createTextNode(value??`Blank ${i+1}`));const m=document.createElement('span');m.setAttribute('aria-hidden','true');m.className=correct||wrong?'mark':'chev';m.textContent=correct?'✓':wrong?'×':'';b.append(m);b.setAttribute('aria-label',`Blank ${i+1}: ${value??'empty'}${correct?', correct':wrong?', incorrect':''}`);b.setAttribute('aria-pressed',String(active===i));b.disabled=solved;});
+  optionButtons.forEach(({b,usage},word)=>{const index=values.indexOf(word), current=index!==-1&&index===active;b.className=['option',index!==-1&&!current?'used':'',current?'current':''].filter(Boolean).join(' ');b.disabled=solved||(index!==-1&&!current)||active===null;usage.textContent=index!==-1?`Blank ${index+1}`:'';b.setAttribute('aria-pressed',String(current));});
+  $('selected').textContent=solved?'Complete':`Blank ${active+1}`;$('filledCount').textContent=`${filled} of ${n} filled.`;
+  $('check').disabled=solved||filled!==n;$('clear').disabled=solved||filled===0;$('remove').disabled=solved||active===null||values[active]===null;$('finish').disabled=!solved;
+  $('bar').style.width=solved?'100%':'0%';$('percent').textContent=solved?'100%':'0%';$('track').setAttribute('aria-valuenow',solved?'100':'0');
+  $('feedback').hidden=!checked;
+  if(checked){const count=values.filter((v,i)=>v===question.answers[i]).length;$('feedback').className=`card feedback ${solved?'success':'retry'}`;$('feedbackIcon').textContent=solved?'✓':'!';$('feedbackTitle').textContent=solved?'Excellent! All answers are correct.':`${count} of ${n} blanks correct`;$('feedbackText').textContent=solved?'Read the completed paragraph, then select Finish.':'Green blanks are correct. Red blanks need another look. Remove or replace an answer, then check again.';const statuses=$('statuses');statuses.replaceChildren();values.forEach((v,i)=>{if(v===null)return;const good=v===question.answers[i];const s=document.createElement('span');s.className=good?'status':'status bad';s.textContent=`${good?'✓':'×'} Blank ${i+1}`;statuses.append(s);});}
+}
+function finish(){if(!solved||finished)return;finished=true;$('optionCard').hidden=true;$('results').hidden=false;$('score').textContent=`${firstScore}/${n} (${Math.round(firstScore/n*100)}%)`;$('resultText').textContent=firstScore===n?'All eight blanks were correct on your first attempt.':`You corrected ${n-firstScore} blank${n-firstScore===1?'':'s'} and completed the paragraph successfully.`;$('results').scrollIntoView({block:'nearest',behavior:'smooth'});}
+$('check').addEventListener('click',check);$('clear').addEventListener('click',clear);$('remove').addEventListener('click',remove);$('finish').addEventListener('click',finish);$('restart').addEventListener('click',()=>{initialize();window.scrollTo(0,0);});initialize();
+</script>
+</body>
+</html>
